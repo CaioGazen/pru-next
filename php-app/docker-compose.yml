@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    ports:
+      - "8080:80"
+    environment:
+      - DB_HOST=db
+      - DB_PORT=5432
+      - DB_NAME=pru_db
+      - DB_USER=postgres
+      - DB_PASSWORD=password
+      - APP_DEBUG=true
+    volumes:
+      - .:/var/www/html
+    depends_on:
+      - db
+    networks:
+      - pru-network
+
+  db:
+    image: postgres:15
+    environment:
+      - POSTGRES_DB=pru_db
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/migration.sql:/docker-entrypoint-initdb.d/migration.sql
+    ports:
+      - "5432:5432"
+    networks:
+      - pru-network
+
+volumes:
+  postgres_data:
+
+networks:
+  pru-network:
+    driver: bridge
