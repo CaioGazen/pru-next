@@ -4,83 +4,75 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= $title ?? 'PRU - Pigeon Marketplace' ?></title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
     <link href="/assets/css/style.css" rel="stylesheet">
+    <style>
+        /* Home icon style */
+        .home-icon {
+            font-size: 1.2rem;
+        }
+    </style>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar navbar-expand-lg fixed-top">
-        <div class="container">
-            <a class="navbar-brand" href="/">
-                <img src="/assets/images/logo.png" alt="PRU" class="logo">
+    <!-- Spacer for fixed navigation -->
+    <div class="h-32"></div>
+    
+    <!-- Fixed Navigation (matching original) -->
+    <div class="fixed top-0 start-0 z-50 flex flex-row h-24 w-full bg-slate-400 shadow-2xl">
+        <!-- Logo section -->
+        <div class="basis-1/12">
+            <a href="/">
+                <img src="/assets/images/logo.png" alt="PRU" class="object-contain object-left h-full">
             </a>
-            
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav me-auto">
-                    <li class="nav-item">
-                        <a class="nav-link" href="/">
-                            <i class="bi bi-house"></i>
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="/purchase">
-                            <i class="bi bi-credit-card"></i> Finalizar Compra
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="/add-pigeon">
-                            <i class="bi bi-plus-circle"></i> Adicionar Pombo
-                        </a>
-                    </li>
-                </ul>
-                
-                <ul class="navbar-nav">
-                    <?php if (isset($_SESSION['user']) && $_SESSION['user']['logged_in']): ?>
-                        <li class="nav-item">
-                            <span class="nav-link">Welcome, <?= htmlspecialchars($_SESSION['user']['name']) ?></span>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="/logout">
-                                <i class="bi bi-box-arrow-right"></i> Logout
-                            </a>
-                        </li>
-                    <?php else: ?>
-                        <li class="nav-item">
-                            <a class="nav-link" href="/login">
-                                <i class="bi bi-person"></i> Fazer login
-                            </a>
-                        </li>
-                    <?php endif; ?>
-                </ul>
-            </div>
         </div>
-    </nav>
+        
+        <!-- Navigation links -->
+        <div class="basis-10/12 flex px-10 justify-start items-center space-x-8">
+            <a href="/" class="p-4 align-middle w-auto h-auto shadow-2xl rounded-3xl bg-slate-300 hover:bg-black hover:text-white hover:rounded-sm transition-all duration-300 ease-linear">
+                <span class="home-icon">🏠</span>
+            </a>
+            <a href="/purchase" class="px-4 py-2 align-middle w-auto h-auto shadow-2xl rounded-3xl bg-slate-300 hover:bg-black hover:text-white hover:rounded-sm transition-all duration-300 ease-linear">
+                Finalizar Compra
+            </a>
+            <a href="/add-pigeon" class="px-4 py-2 align-middle w-auto h-auto shadow-2xl rounded-3xl bg-slate-300 hover:bg-black hover:text-white hover:rounded-sm transition-all duration-300 ease-linear">
+                Adicionar Pombo
+            </a>
+        </div>
+        
+        <!-- User section -->
+        <div class="basis-1/12 flex justify-center my-auto mx-auto">
+            <?php if (isset($_SESSION['user']) && $_SESSION['user']['logged_in']): ?>
+                <div class="flex space-x-2">
+                    <span class="px-4 py-2 text-sm">Olá, <?= htmlspecialchars($_SESSION['user']['name']) ?></span>
+                    <a href="/logout" class="px-4 py-2 align-middle w-auto h-auto shadow-2xl rounded-3xl bg-slate-300 hover:bg-black hover:text-white hover:rounded-sm transition-all duration-300 ease-linear">
+                        Sair
+                    </a>
+                </div>
+            <?php else: ?>
+                <a href="/login" class="px-4 py-2 align-middle w-auto h-auto shadow-2xl rounded-3xl bg-slate-300 hover:bg-black hover:text-white hover:rounded-sm transition-all duration-300 ease-linear">
+                    Fazer login
+                </a>
+            <?php endif; ?>
+        </div>
+    </div>
 
     <!-- Main Content -->
-    <main class="container">
-        <?php if (isset($_GET['success'])): ?>
-            <div class="alert alert-success alert-dismissible fade show" role="alert">
+    <?php if (isset($_GET['success'])): ?>
+        <div class="mx-auto max-w-7xl px-4 mb-4">
+            <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded">
                 <?= htmlspecialchars($_GET['success']) ?>
-                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
             </div>
-        <?php endif; ?>
-        
-        <?php if (isset($_GET['error'])): ?>
-            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        </div>
+    <?php endif; ?>
+    
+    <?php if (isset($_GET['error'])): ?>
+        <div class="mx-auto max-w-7xl px-4 mb-4">
+            <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">
                 <?= htmlspecialchars($_GET['error']) ?>
-                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
             </div>
-        <?php endif; ?>
+        </div>
+    <?php endif; ?>
 
-        <?= $content ?? '' ?>
-    </main>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="/assets/js/app.js"></script>
+    <?= $content ?? '' ?>
 </body>
 </html>
